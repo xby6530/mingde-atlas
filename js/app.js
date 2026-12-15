@@ -40,7 +40,14 @@
     recruitMapMode: "jjl", // 'jjl' | 'sd'
     uniFilterRegion: "all", // 'all' | 'shandong' | 'beijing' | 'tianjin'
     uniFilterSdCity: "all",
-    editorNodeId: null
+    editorNodeId: null,
+    mobileOrientationMode: "auto", // 'auto' (手机竖屏自动横屏) | 'portrait' (手动竖屏)
+    isRotated: false,
+    isPortraitMobile: false,
+    baseScale: 1,
+    userZoom: 1,
+    panX: 0,
+    panY: 0
   };
 
   const charts = {
@@ -103,14 +110,264 @@
       .replace(/"/g, "&quot;");
   }
 
-  // ==================== 1920×1080 大屏等比缩放与高清图表适配 ====================
+  // ==================== 1920×1080 大屏等比缩放、手机自动横屏与手势缩放 ====================
+  function getViewportSize() {
+    const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    return { vw, vh };
+  }
+
+  function detectPortraitMobile(vw, vh) {
+    const isTouchOrMobile =
+      window.matchMedia("(pointer: coarse)").matches ||
+      /MicroMessenger|Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
+    return (isTouchOrMobile && vw < vh && vw <= 900) || (vw < vh && vw <= 540);
+  }
+
+  function clampPan(vw, vh) {
+    if (state.userZoom <= 1.01) {
+      state.userZoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+      return;
+    }
+    const effScale = state.baseScale * state.userZoom;
+    const visW = (state.isRotated ? 1080 : 1920) * effScale;
+    const visH = (state.isRotated ? 1920 : 1080) * effScale;
+    const maxPanX = Math.max(0, (visW - vw) / 2 + 16);
+    const maxPanY = Math.max(0, (visH - vh) / 2 + 16);
+    state.panX = Math.min(maxPanX, Math.max(-maxPanX, state.panX));
+    state.panY = Math.min(maxPanY, Math.max(-maxPanY, state.panY));
+  }
+
+  function updateMobileControlsUI() {
+    const controls = document.getElementById("mobileControls");
+    const zoomBtn = document.getElementById("btnMobileZoom");
+    const rotateBtn = document.getElementById("btnMobileRotate");
+    const divider = document.getElementById("mobileControlsDivider");
+    if (!controls || !zoomBtn || !rotateBtn || !divider) return;
+
+    const showControls = state.isPortraitMobile || state.userZoom > 1.01;
+    controls.classList.toggle("visible", showControls);
+
+    if (state.userZoom > 1.05) {
+      zoomBtn.textContent = `${state.userZoom.toFixed(1)}x 还原`;
+      zoomBtn.classList.add("active");
+    } else {
+      zoomBtn.textContent = "放大";
+      zoomBtn.classList.remove("active");
+    }
+
+    rotateBtn.style.display = state.isPortraitMobile ? "" : "none";
+    divider.style.display = state.isPortraitMobile ? "" : "none";
+    rotateBtn.textContent = state.isRotated ? "竖屏" : "横屏";
+  }
+
+  function applyStageTransform() {
+    const root = document.getElementById("screenRoot");
+    if (!root) return;
+    const effScale = state.baseScale * state.userZoom;
+    root.style.setProperty("--screen-scale", String(effScale));
+    root.style.setProperty("--screen-rotate", state.isRotated ? "90deg" : "0deg");
+    root.style.setProperty("--pan-x", `${state.panX.toFixed(1)}px`);
+    root.style.setProperty("--pan-y", `${state.panY.toFixed(1)}px`);
+    document.body.classList.toggle("is-mobile-rotated", state.isRotated);
+    document.body.classList.toggle("is-mobile-zoomed", state.userZoom > 1.01);
+    updateMobileControlsUI();
+  }
+
   function updateScreenScale() {
     const root = document.getElementById("screenRoot");
     if (!root) return;
-    const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-    const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    const scale = Math.min(vw / 1920, vh / 1080);
-    root.style.setProperty("--screen-scale", String(scale));
+    const { vw, vh } = getViewportSize();
+    const isPortraitMobile = detectPortraitMobile(vw, vh);
+    const shouldRotate = isPortraitMobile ? state.mobileOrientationMode !== "portrait" : false;
+
+    if (shouldRotate !== state.isRotated) {
+      state.userZoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+    }
+
+    state.isPortraitMobile = isPortraitMobile;
+    state.isRotated = shouldRotate;
+    state.baseScale = shouldRotate
+      ? Math.min(vh / 1920, vw / 1080) * 0.992
+      : Math.min(vw / 1920, vh / 1080);
+
+    clampPan(vw, vh);
+    applyStageTransform();
+  }
+
+  function initMobileGestureControls() {
+    const root = document.getElementById("screenRoot");
+    const zoomBtn = document.getElementById("btnMobileZoom");
+    const rotateBtn = document.getElementById("btnMobileRotate");
+    if (!root || !zoomBtn || !rotateBtn) return;
+
+    zoomBtn.addEventListener("click", () => {
+      const { vw, vh } = getViewportSize();
+      if (state.userZoom > 1.05) {
+        state.userZoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+      } else {
+        state.userZoom = 1.65;
+        state.panX = 0;
+        state.panY = 0;
+      }
+      clampPan(vw, vh);
+      applyStageTransform();
+    });
+
+    rotateBtn.addEventListener("click", () => {
+      state.mobileOrientationMode = state.isRotated ? "portrait" : "auto";
+      state.userZoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+      handleViewportChange();
+      showToast(state.isRotated ? "已切换为横屏全屏模式" : "已切换为竖屏模式");
+    });
+
+    const gesture = {
+      mode: "none",
+      startDist: 0,
+      startZoom: 1,
+      startPanX: 0,
+      startPanY: 0,
+      startMidX: 0,
+      startMidY: 0,
+      startX: 0,
+      startY: 0,
+      moved: false,
+      hadPinch: false,
+      lastTapTime: 0,
+      lastTapX: 0,
+      lastTapY: 0
+    };
+
+    function isInteractiveForDoubleTap(target) {
+      return Boolean(
+        target.closest(
+          "button, input, textarea, select, a, .en-item, .uni-card, tr, .tab-btn, .quick-city-btn, .module-card, .disc-card, .prod-tab, .detail-panel, .modal-backdrop"
+        )
+      );
+    }
+
+    root.addEventListener(
+      "touchstart",
+      (e) => {
+        const modalOpen = document.getElementById("editorModal")?.classList.contains("open");
+        if (modalOpen || e.target.closest("#mobileControls")) return;
+
+        if (e.touches.length === 2) {
+          const { vw, vh } = getViewportSize();
+          const t0 = e.touches[0];
+          const t1 = e.touches[1];
+          gesture.mode = "pinch";
+          gesture.hadPinch = true;
+          gesture.moved = true;
+          gesture.startDist = Math.max(1, Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY));
+          gesture.startZoom = state.userZoom;
+          gesture.startPanX = state.panX;
+          gesture.startPanY = state.panY;
+          gesture.startMidX = (t0.clientX + t1.clientX) / 2 - vw / 2;
+          gesture.startMidY = (t0.clientY + t1.clientY) / 2 - vh / 2;
+        } else if (e.touches.length === 1) {
+          const t = e.touches[0];
+          gesture.mode = state.userZoom > 1.02 ? "pan" : "tap";
+          gesture.moved = false;
+          gesture.hadPinch = false;
+          gesture.startX = t.clientX;
+          gesture.startY = t.clientY;
+          gesture.startPanX = state.panX;
+          gesture.startPanY = state.panY;
+        }
+      },
+      { passive: true }
+    );
+
+    root.addEventListener(
+      "touchmove",
+      (e) => {
+        if (gesture.mode === "pinch" && e.touches.length === 2) {
+          e.preventDefault();
+          const { vw, vh } = getViewportSize();
+          const t0 = e.touches[0];
+          const t1 = e.touches[1];
+          const dist = Math.max(1, Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY));
+          const newZoom = Math.min(2.8, Math.max(1, gesture.startZoom * (dist / gesture.startDist)));
+          const ratio = newZoom / gesture.startZoom;
+          const curMidX = (t0.clientX + t1.clientX) / 2 - vw / 2;
+          const curMidY = (t0.clientY + t1.clientY) / 2 - vh / 2;
+          state.userZoom = newZoom;
+          state.panX = curMidX - (gesture.startMidX - gesture.startPanX) * ratio;
+          state.panY = curMidY - (gesture.startMidY - gesture.startPanY) * ratio;
+          clampPan(vw, vh);
+          applyStageTransform();
+        } else if (gesture.mode === "pan" && e.touches.length === 1 && state.userZoom > 1.02) {
+          const t = e.touches[0];
+          const dx = t.clientX - gesture.startX;
+          const dy = t.clientY - gesture.startY;
+          if (Math.hypot(dx, dy) > 6) {
+            gesture.moved = true;
+          }
+          if (gesture.moved) {
+            e.preventDefault();
+            const { vw, vh } = getViewportSize();
+            state.panX = gesture.startPanX + dx;
+            state.panY = gesture.startPanY + dy;
+            clampPan(vw, vh);
+            applyStageTransform();
+          }
+        }
+      },
+      { passive: false }
+    );
+
+    root.addEventListener(
+      "touchend",
+      (e) => {
+        if (e.touches.length === 0) {
+          if (
+            !gesture.hadPinch &&
+            !gesture.moved &&
+            e.changedTouches.length === 1 &&
+            (state.isPortraitMobile || state.userZoom > 1.01) &&
+            !isInteractiveForDoubleTap(e.target)
+          ) {
+            const t = e.changedTouches[0];
+            const now = Date.now();
+            const dist = Math.hypot(t.clientX - gesture.lastTapX, t.clientY - gesture.lastTapY);
+            if (now - gesture.lastTapTime < 280 && dist < 28) {
+              const { vw, vh } = getViewportSize();
+              if (state.userZoom > 1.05) {
+                state.userZoom = 1;
+                state.panX = 0;
+                state.panY = 0;
+              } else {
+                const tapOffsetX = t.clientX - vw / 2;
+                const tapOffsetY = t.clientY - vh / 2;
+                const targetZoom = 1.75;
+                state.userZoom = targetZoom;
+                state.panX = -tapOffsetX * (targetZoom - 1);
+                state.panY = -tapOffsetY * (targetZoom - 1);
+              }
+              clampPan(vw, vh);
+              applyStageTransform();
+              gesture.lastTapTime = 0;
+            } else {
+              gesture.lastTapTime = now;
+              gesture.lastTapX = t.clientX;
+              gesture.lastTapY = t.clientY;
+            }
+          }
+          gesture.mode = "none";
+          gesture.hadPinch = false;
+        }
+      },
+      { passive: true }
+    );
   }
 
   function initEChart(dom) {
@@ -1969,6 +2226,7 @@
   // ==================== 启动入口 ====================
   function bootstrap() {
     updateScreenScale();
+    initMobileGestureControls();
     initClock();
     initHeaderControls();
     initDetailCardControls();
@@ -1983,9 +2241,19 @@
     initEcoPlatformView();
 
     window.addEventListener("resize", handleViewportChange);
+    window.addEventListener("orientationchange", handleViewportChange);
     document.addEventListener("fullscreenchange", handleViewportChange);
     document.addEventListener("webkitfullscreenchange", handleViewportChange);
     window.visualViewport?.addEventListener("resize", handleViewportChange);
+
+    try {
+      if (state.isRotated && !sessionStorage.getItem("mingde_mobile_hint_shown")) {
+        sessionStorage.setItem("mingde_mobile_hint_shown", "1");
+        setTimeout(() => showToast("已自动横屏 · 支持双指放大与拖动"), 600);
+      }
+    } catch (e) {
+      // 忽略隐私模式 sessionStorage 限制
+    }
   }
 
   document.addEventListener("DOMContentLoaded", bootstrap);

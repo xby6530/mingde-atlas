@@ -101,13 +101,18 @@ html, body {
   width: 1920px;
   height: 1080px;
   transform-origin: center center;
-  transform: translate(-50%, -50%) scale(var(--screen-scale, 1));
+  transform:
+    translate(-50%, -50%)
+    translate3d(var(--pan-x, 0px), var(--pan-y, 0px), 0)
+    rotate(var(--screen-rotate, 0deg))
+    scale(var(--screen-scale, 1));
   z-index: 1;
   display: flex;
   flex-direction: column;
   padding: 10px 16px 14px;
   gap: 10px;
   will-change: transform;
+  touch-action: manipulation;
 }
 
 /* ==================== 顶部 HUD 标题栏 ==================== */
@@ -2709,4 +2714,92 @@ html, body {
 .hud-toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+/* ==================== 移动端自动横屏与双指手势缩放适配 ==================== */
+body.is-mobile-zoomed .screen-root {
+  touch-action: none;
+}
+
+body.is-mobile-rotated .editor-dialog {
+  flex-shrink: 0;
+  width: min(90vh, 920px);
+  height: min(88vw, 560px);
+  max-width: none;
+  max-height: none;
+  transform: rotate(90deg);
+  transform-origin: center center;
+}
+
+body.is-mobile-rotated .editor-body {
+  grid-template-columns: 185px 1fr;
+}
+
+body.is-mobile-rotated .hud-toast {
+  top: 50%;
+  left: auto;
+  right: 26px;
+  transform: translate(50%, -50%) rotate(90deg) translateY(-16px);
+  transform-origin: center center;
+  white-space: nowrap;
+}
+
+body.is-mobile-rotated .hud-toast.show {
+  transform: translate(50%, -50%) rotate(90deg) translateY(0);
+}
+
+.mobile-controls {
+  display: none;
+  position: fixed;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(6, 24, 58, 0.88);
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52), 0 0 14px rgba(0, 178, 255, 0.25);
+  white-space: nowrap;
+}
+
+.mobile-controls.visible {
+  display: inline-flex;
+}
+
+body.is-mobile-rotated .mobile-controls {
+  left: max(22px, env(safe-area-inset-left, 0px));
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+}
+
+.mc-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #dff6ff;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.mc-btn:hover,
+.mc-btn.active {
+  background: rgba(0, 229, 255, 0.18);
+  border-color: rgba(0, 229, 255, 0.45);
+  color: #ffffff;
+}
+
+.mc-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(141, 179, 223, 0.35);
 }
