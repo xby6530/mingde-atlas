@@ -2751,7 +2751,8 @@ body.is-mobile-rotated .hud-toast.show {
 .mobile-controls {
   display: none;
   position: fixed;
-  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  top: max(18px, calc(env(safe-area-inset-top, 0px) + 14px));
+  bottom: auto;
   left: 50%;
   transform: translateX(-50%);
   z-index: 90;
@@ -2796,6 +2797,13 @@ body.is-mobile-rotated .mobile-controls {
   background: rgba(0, 229, 255, 0.18);
   border-color: rgba(0, 229, 255, 0.45);
   color: #ffffff;
+}
+
+.mc-btn.highlight {
+  background: linear-gradient(90deg, rgba(27, 136, 255, 0.35), rgba(0, 229, 255, 0.28));
+  border-color: rgba(0, 229, 255, 0.72);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.28);
 }
 
 .mc-divider {

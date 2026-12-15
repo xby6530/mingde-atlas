@@ -160,7 +160,8 @@
 
     rotateBtn.style.display = state.isPortraitMobile ? "" : "none";
     divider.style.display = state.isPortraitMobile ? "" : "none";
-    rotateBtn.textContent = state.isRotated ? "竖屏" : "横屏";
+    rotateBtn.textContent = state.isRotated ? "竖屏" : "切换横屏";
+    rotateBtn.classList.toggle("highlight", state.isPortraitMobile && !state.isRotated);
   }
 
   function applyStageTransform() {
