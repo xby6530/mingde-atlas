@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>明德启善 · 全国人才与赋能网络可视化大屏</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 背景科技网格与星辉光晕 -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="screen-root" id="screenRoot">
+    <!-- ==================== 顶部 HUD 标题与导航栏 ==================== -->
+    <header class="top-header">
+      <div class="header-left">
+        <div class="brand-logo">
+          <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" stroke="#00E5FF" stroke-width="2" fill="rgba(0,229,255,0.12)" />
+            <polygon points="20,9 30,15 30,25 20,31 10,25 10,15" stroke="#53A8FF" stroke-width="1.5" fill="rgba(41,121,255,0.22)" />
+            <circle cx="20" cy="20" r="4" fill="#00E5FF" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name" id="brandName">明德启善</span>
+            <span class="brand-sub">AI 本硕博贯通平台</span>
+          </div>
+        </div>
+        <div class="header-badge" id="regionBadge">京津鲁核心深耕 · 辐射全国</div>
+      </div>
+
+      <div class="header-center">
+        <div class="title-arc">
+          <svg class="title-wing left" viewBox="0 0 64 36" fill="none" aria-hidden="true">
+            <path d="M62 4H30L8 24H0" stroke="#ffc857" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+            <path d="M58 12H35L18 28H6" stroke="#00e5ff" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+          </svg>
+          <h1 class="main-title" id="mainTitle">明德启善 · 全国人才与赋能网络大屏</h1>
+          <svg class="title-wing right" viewBox="0 0 64 36" fill="none" aria-hidden="true">
+            <path d="M2 4H34L56 24H64" stroke="#ffc857" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+            <path d="M6 12H29L46 28H58" stroke="#00e5ff" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+          </svg>
+          <div class="title-glow-line"></div>
+        </div>
+        <!-- 两个独立核心功能 Tab 切换 -->
+        <nav class="tab-switcher" role="tablist" aria-label="核心展示模块切换">
+          <button class="tab-btn active" data-tab="talent-map" role="tab" aria-selected="true">
+            <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="8.5" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M10 18s6-4.8 6-9.5a6 6 0 1 0-12 0C4 13.2 10 18 10 18Z" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span>全国人才与赋能地图</span>
+          </button>
+          <button class="tab-btn" data-tab="eco-platform" role="tab" aria-selected="false">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 17.5 6.5 10 10.5 2.5 6.5 10 2.5Z" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 9.5v4.3c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7V9.5" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span>AI 贯通平台与高校生态</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="clock-box">
+          <div class="clock-time" id="clockTime">--:--:--</div>
+          <div class="clock-date" id="clockDate">----年--月--日</div>
+        </div>
+        <div class="header-actions">
+          <button class="action-btn" id="btnOpenEditor" title="可视化编辑各城市博士/硕士/导师/学员数据">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M13.5 3.5a2.1 2.1 0 0 1 3 3L7 16H4v-3l9.5-9.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>数据管理</span>
+          </button>
+          <button class="action-btn icon-only" id="btnFullscreen" title="切换大屏全屏 (F11)">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== TAB 1：全国人才与赋能地图 ==================== -->
+    <main class="tab-view active" id="view-talent-map">
+      <!-- 左侧栏 -->
+      <aside class="col-left">
+        <!-- 卡片 1：团队资源总览（参考环形光晕中心+四项数据） -->
+        <section class="panel panel-overview">
+          <div class="panel-header">
+            <span class="panel-title">团队资源总览</span>
+            <span class="panel-tag">实时汇总</span>
+          </div>
+          <div class="overview-grid">
+            <div class="ov-col">
+              <div class="ov-item accent-cyan">
+                <span class="ov-label">博士资源</span>
+                <div class="ov-num-row">
+                  <span class="ov-val cyan" id="ovPhd">0</span>
+                  <span class="ov-unit">人</span>
+                </div>
+              </div>
+              <div class="ov-item accent-blue">
+                <span class="ov-label">核心导师/教授</span>
+                <div class="ov-num-row">
+                  <span class="ov-val blue" id="ovTeacher">0</span>
+                  <span class="ov-unit">人</span>
+                </div>
+              </div>
+            </div>
+            <div class="ov-halo">
+              <div class="halo-ring ring-outer"></div>
+              <div class="halo-ring ring-inner"></div>
+              <div class="halo-core">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="12" r="5" fill="#4FC3F7"/>
+                  <path d="M9 27c0-4.8 4-8 9-8s9 3.2 9 8" stroke="#00E5FF" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="8.5" cy="14.5" r="3" fill="rgba(79,195,247,0.55)"/>
+                  <circle cx="27.5" cy="14.5" r="3" fill="rgba(79,195,247,0.55)"/>
+                </svg>
+                <span class="halo-label">本硕博贯通</span>
+              </div>
+            </div>
+            <div class="ov-col align-right">
+              <div class="ov-item accent-gold">
+                <span class="ov-label">硕士资源</span>
+                <div class="ov-num-row">
+                  <span class="ov-val gold" id="ovMaster">0</span>
+                  <span class="ov-unit">人</span>
+                </div>
+              </div>
+              <div class="ov-item accent-mint">
+                <span class="ov-label">累计服务学员</span>
+                <div class="ov-num-row">
+                  <span class="ov-val mint" id="ovStudent">0</span>
+                  <span class="ov-unit">人</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 卡片 2：核心节点资源排行（点击可联动地图弹窗） -->
+        <section class="panel panel-ranking">
+          <div class="panel-header">
+            <span class="panel-title">核心节点资源排行</span>
+            <span class="panel-hint">点击节点查看详情</span>
+          </div>
+          <div class="table-wrap">
+            <table class="hud-table" id="nodeRankTable">
+              <thead>
+                <tr>
+                  <th style="width:44px">序号</th>
+                  <th>城市节点</th>
+                  <th>博/硕导师</th>
+                  <th>在册学员</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 卡片 3：科研与竞赛成果增长趋势 -->
+        <section class="panel panel-trend-left">
+          <div class="panel-header">
+            <span class="panel-title">科研与竞赛产出趋势</span>
+            <span class="panel-tag">阶段交付</span>
+          </div>
+          <div class="chart-box" id="chartLeftTrend"></div>
+        </section>
+      </aside>
+
+      <!-- 中央栏：顶部4枚KPI + 互动中国地图 + 底部地域分布表 -->
+      <section class="col-center">
+        <!-- 顶部 4 枚悬浮 KPI 瓷砖 -->
+        <div class="top-kpi-strip">
+          <div class="kpi-tile">
+            <div class="kpi-icon kpi-cyan">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3L2 8l10 5 10-5-10-5Z" stroke="currentColor" stroke-width="1.8"/><path d="M5 10.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-5.5" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <div class="kpi-info">
+              <div class="kpi-label">京津鲁招募高校</div>
+              <div class="kpi-value"><span id="kpiUniversities">40</span><small>所</small></div>
+            </div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-icon kpi-gold">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <div class="kpi-info">
+              <div class="kpi-label">全国硕博导师团</div>
+              <div class="kpi-value"><span id="kpiMentors">0</span><small>人</small></div>
+            </div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-icon kpi-blue">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 19h16M6 15l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="kpi-info">
+              <div class="kpi-label">累计服务学员</div>
+              <div class="kpi-value"><span id="kpiStudents">0</span><small>人</small></div>
+            </div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-icon kpi-mint">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" stroke="currentColor" stroke-width="1.4"/></svg>
+            </div>
+            <div class="kpi-info">
+              <div class="kpi-label">全国赋能节点</div>
+              <div class="kpi-value"><span id="kpiNodes">10</span><small>省市</small></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 中央地图舞台 + 悬浮节点详情抽屉 -->
+        <div class="map-stage">
+          <div class="map-quick-bar">
+            <span class="quick-label">快速定位：</span>
+            <div class="quick-pills" id="quickCityPills"></div>
+          </div>
+
+          <div class="map-canvas" id="chinaMapChart"></div>
+
+          <!-- 地图左下角图例 -->
+          <div class="map-legend">
+            <div class="legend-item"><span class="dot dot-gold"></span>京津鲁核心赋能中心</div>
+            <div class="legend-item"><span class="dot dot-cyan"></span>全国 985/211 学术协作点</div>
+            <div class="legend-item"><span class="line-arc"></span>本硕博跨校联动网络</div>
+          </div>
+
+          <!-- 点击节点弹出的玻璃拟态详情面板 -->
+          <div class="node-detail-card" id="nodeDetailCard" aria-hidden="true">
+            <div class="detail-corner tl"></div>
+            <div class="detail-corner tr"></div>
+            <div class="detail-corner bl"></div>
+            <div class="detail-corner br"></div>
+
+            <div class="detail-header">
+              <div class="detail-title-wrap">
+                <span class="detail-pin"></span>
+                <div>
+                  <h2 class="detail-title" id="detailTitle">天津 · 京津鲁协同赋能中心</h2>
+                  <span class="detail-badge" id="detailBadge">京津鲁核心节点</span>
+                </div>
+              </div>
+              <button class="detail-close" id="btnCloseDetail" title="关闭详情">×</button>
+            </div>
+
+            <p class="detail-summary" id="detailSummary"></p>
+
+            <!-- 博士 / 硕士 / 老师 / 学员 4 大核心指标 -->
+            <div class="detail-metrics">
+              <div class="dm-card">
+                <div class="dm-num gold" id="dmPhd">0</div>
+                <div class="dm-label">博士资源 (人)</div>
+              </div>
+              <div class="dm-card">
+                <div class="dm-num cyan" id="dmMaster">0</div>
+                <div class="dm-label">硕士资源 (人)</div>
+              </div>
+              <div class="dm-card">
+                <div class="dm-num blue" id="dmTeacher">0</div>
+                <div class="dm-label">核心导师 (人)</div>
+              </div>
+              <div class="dm-card">
+                <div class="dm-num mint" id="dmStudent">0</div>
+                <div class="dm-label">在册学员 (人)</div>
+              </div>
+            </div>
+
+            <!-- 合作高校名录 -->
+            <div class="detail-section">
+              <div class="ds-title">
+                <span>合作高校与学术网络</span>
+                <span class="ds-count" id="detailUniCount">0 所</span>
+              </div>
+              <div class="detail-uni-list" id="detailUniList"></div>
+            </div>
+
+            <!-- 核心赋能优势 -->
+            <div class="detail-section">
+              <div class="ds-title">
+                <span>核心赋能优势</span>
+                <span class="ds-sub">真实成果导向</span>
+              </div>
+              <div class="detail-adv-list" id="detailAdvList"></div>
+            </div>
+
+            <div class="detail-footer">
+              <button class="btn-detail-edit" id="btnEditCurrentNode">编辑该节点数据</button>
+              <button class="btn-detail-switch" id="btnJumpToEco">查看 AI 贯通体系 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部地域分布表（参考图底部结构） -->
+        <section class="panel panel-region-bottom">
+          <div class="panel-header">
+            <span class="panel-title">重点地域资源分布</span>
+            <span class="panel-hint">点击任意行聚焦地图与弹窗</span>
+          </div>
+          <div class="table-wrap compact">
+            <table class="hud-table" id="regionDistTable">
+              <thead>
+                <tr>
+                  <th style="width:52px">序号</th>
+                  <th>地域节点</th>
+                  <th>博士</th>
+                  <th>硕士</th>
+                  <th>核心导师</th>
+                  <th>在册学员</th>
+                  <th>核心定位</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- 右侧栏 -->
+      <aside class="col-right">
+        <!-- 卡片 1：人才与资源结构统计（环形图 + 图例进度） -->
+        <section class="panel panel-structure">
+          <div class="panel-header">
+            <span class="panel-title">人才与导师结构统计</span>
+            <span class="panel-tag">多导师协同</span>
+          </div>
+          <div class="structure-body">
+            <div class="donut-box" id="chartStructureDonut"></div>
+            <div class="structure-legend" id="structureLegend"></div>
+          </div>
+        </section>
+
+        <!-- 卡片 2：赋能产出与月度趋势（含今年/去年一键切换） -->
+        <section class="panel panel-empower-right">
+          <div class="panel-header">
+            <span class="panel-title">赋能成果与服务趋势</span>
+            <div class="year-switch" id="yearSwitch">
+              <button class="yr-btn active" data-year="thisYear">今年</button>
+              <button class="yr-btn" data-year="lastYear">去年</button>
+            </div>
+          </div>
+          <div class="dual-chart-stack">
+            <div class="sub-chart-wrap">
+              <div class="sub-chart-title">核心成果交付分类（项）</div>
+              <div class="chart-box" id="chartRightEmpower"></div>
+            </div>
+            <div class="sub-chart-wrap">
+              <div class="sub-chart-title">月度服务学员与项目交付趋势</div>
+              <div class="chart-box" id="chartRightMonthly"></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- ==================== TAB 2：AI 贯通平台与高校生态 ==================== -->
+    <main class="tab-view" id="view-eco-platform">
+      <!-- 左侧栏：AI 赋能本硕博贯通架构（六大模块 + 十大学科交叉） -->
+      <section class="eco-col-left">
+        <div class="panel panel-modules">
+          <div class="panel-header">
+            <span class="panel-title">AI 赋能本硕博贯通 · 六大核心模块</span>
+            <span class="panel-tag">AI 中枢 × 六大引擎</span>
+          </div>
+          <div class="module-grid" id="coreModuleGrid"></div>
+          <div class="module-detail-box" id="moduleDetailBox"></div>
+        </div>
+
+        <div class="panel panel-disciplines">
+          <div class="panel-header">
+            <span class="panel-title">十大学科交叉方向</span>
+            <span class="panel-tag">AI+ 全学科矩阵</span>
+          </div>
+          <div class="discipline-grid" id="disciplineGrid"></div>
+        </div>
+      </section>
+
+      <!-- 中央栏：全国 40 所 / 山东 26 所高校招募分布互动地图 + 高校名录 -->
+      <section class="eco-col-center">
+        <div class="panel panel-recruit-map">
+          <div class="panel-header">
+            <span class="panel-title">全国与山东高校招募分布</span>
+            <div class="map-mode-switch" id="recruitMapMode">
+              <button class="mode-btn active" data-mode="jjl">京津鲁全域（40所）</button>
+              <button class="mode-btn" data-mode="sd">山东 10 城细化（26所）</button>
+            </div>
+          </div>
+          <div class="recruit-map-wrap">
+            <!-- 京津鲁全域：左全国区位 + 右京津鲁局部放大图 -->
+            <div class="recruit-split-view active" id="recruitSplitView">
+              <div class="rm-china-col">
+                <div class="rm-mini-title">全国区位</div>
+                <div class="chart-box" id="recruitChinaMini"></div>
+              </div>
+              <div class="rm-connector" aria-hidden="true">
+                <svg class="rm-light-cone" viewBox="0 0 36 220" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="coneGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+                      <stop offset="0%" stop-color="#ffc857" stop-opacity="0.55" />
+                      <stop offset="55%" stop-color="#ffd573" stop-opacity="0.22" />
+                      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.06" />
+                    </linearGradient>
+                  </defs>
+                  <polygon points="0,98 36,10 36,210 0,118" fill="url(#coneGrad)" />
+                  <line x1="0" y1="98" x2="36" y2="10" stroke="rgba(255,212,107,0.45)" stroke-width="1" />
+                  <line x1="0" y1="118" x2="36" y2="210" stroke="rgba(0,229,255,0.35)" stroke-width="1" />
+                </svg>
+              </div>
+              <div class="rm-jjl-col">
+                <div class="rm-zoom-header">
+                  <span class="rm-zoom-dot"></span>
+                  <span class="rm-zoom-title">京津鲁局部放大图</span>
+                  <span class="rm-zoom-sub">点击省市筛选名录</span>
+                </div>
+                <div class="rm-zoom-stage">
+                  <div class="holo-radar-bg" aria-hidden="true">
+                    <span class="radar-ring r1"></span>
+                    <span class="radar-ring r2"></span>
+                    <span class="radar-ring r3"></span>
+                  </div>
+                  <div class="chart-box" id="recruitJjlZoom"></div>
+                </div>
+              </div>
+            </div>
+            <!-- 山东10城细化全幅地图 -->
+            <div class="recruit-sd-view" id="recruitSdView">
+              <div class="chart-box" id="recruitSdChart"></div>
+            </div>
+            <div class="recruit-kpi-overlay">
+              <div class="rko-item"><span class="rko-num gold">26</span><span class="rko-lbl">山东高校（10城）</span></div>
+              <div class="rko-item"><span class="rko-num cyan">10</span><span class="rko-lbl">北京高校</span></div>
+              <div class="rko-item"><span class="rko-num mint">4</span><span class="rko-lbl">天津高校</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel-uni-directory">
+          <div class="panel-header">
+            <span class="panel-title">合作招募高校名录（展示 40 所）</span>
+            <div class="uni-filter-bar" id="uniFilterBar">
+              <button class="uf-btn active" data-region="all">全部 40</button>
+              <button class="uf-btn" data-region="shandong">山东 26</button>
+              <button class="uf-btn" data-region="beijing">北京 10</button>
+              <button class="uf-btn" data-region="tianjin">天津 4</button>
+            </div>
+          </div>
+          <div class="city-subfilter" id="sdCitySubfilter" style="display:none;"></div>
+          <div class="uni-directory-grid" id="uniDirectoryGrid"></div>
+        </div>
+      </section>
+
+      <!-- 右侧栏：十大产品体系 + 120% 退费保障与六大核心优势 -->
+      <section class="eco-col-right">
+        <div class="panel panel-products">
+          <div class="panel-header">
+            <span class="panel-title">十大核心产品体系</span>
+            <span class="panel-tag">阶梯实战矩阵</span>
+          </div>
+          <div class="prod-tabs" id="productCatTabs"></div>
+          <div class="prod-list" id="productCardList"></div>
+        </div>
+
+        <div class="panel panel-strengths">
+          <div class="panel-header">
+            <span class="panel-title">核心保障与六大竞争优势</span>
+            <span class="panel-badge-gold">120% 退费保障</span>
+          </div>
+          <div class="guarantee-banner">
+            <div class="gb-shield">
+              <svg viewBox="0 0 28 28" fill="none"><path d="M14 2.5 4.5 6.5v6.8c0 6.1 4.1 11.4 9.5 12.7 5.4-1.3 9.5-6.6 9.5-12.7V6.5L14 2.5Z" stroke="#ffe49c" stroke-width="1.8" fill="rgba(255,212,107,0.28)"/><path d="m10 14 2.8 2.8 5.4-5.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="gb-main">
+              <div class="gb-headline">
+                <span class="gb-pct">120%</span>
+                <span class="gb-title">退费保障 · 敢赔，才敢学</span>
+              </div>
+              <div class="gb-pills">
+                <span class="gb-pill">84项白名单赛事</span>
+                <span class="gb-pill">省内大一大二</span>
+                <span class="gb-pill gold">未获省奖全额退120%</span>
+              </div>
+            </div>
+          </div>
+          <div class="strengths-grid" id="strengthsGrid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 可视化数据管理与导出弹窗 ==================== -->
+  <div class="modal-backdrop" id="editorModal" aria-hidden="true">
+    <div class="editor-dialog">
+      <div class="editor-header">
+        <div>
+          <h3>大屏数据可视化管理</h3>
+          <p>修改即时生效并自动保存在本机浏览器；点击「导出 config.js」可覆盖 data/config.js 实现永久离线部署</p>
+        </div>
+        <button class="detail-close" id="btnCloseEditor">×</button>
+      </div>
+
+      <div class="editor-body">
+        <!-- 左侧：节点列表与基础设置 -->
+        <div class="editor-sidebar">
+          <div class="es-group">
+            <label class="es-label">大屏主标题</label>
+            <input type="text" class="hud-input" id="editMainTitle" />
+          </div>
+          <div class="es-group">
+            <div class="es-row-between">
+              <label class="es-label">全国节点列表</label>
+              <button class="btn-mini-add" id="btnAddNode">+ 新增节点</button>
+            </div>
+            <div class="editor-node-list" id="editorNodeList"></div>
+          </div>
+        </div>
+
+        <!-- 右侧：当前节点详细字段 -->
+        <div class="editor-form">
+          <div class="ef-grid-2">
+            <div class="es-group">
+              <label class="es-label">节点简称（地图显示，如：天津）</label>
+              <input type="text" class="hud-input" id="fName" />
+            </div>
+            <div class="es-group">
+              <label class="es-label">所属省市全称（如：天津市 / 山东省）</label>
+              <input type="text" class="hud-input" id="fProvince" />
+            </div>
+          </div>
+
+          <div class="ef-grid-2">
+            <div class="es-group">
+              <label class="es-label">详情卡片大标题</label>
+              <input type="text" class="hud-input" id="fCityLabel" />
+            </div>
+            <div class="es-group">
+              <label class="es-label">节点级别与标签</label>
+              <div class="ef-inline">
+                <select class="hud-input" id="fLevel">
+                  <option value="core">核心赋能中心（金色）</option>
+                  <option value="hub">全国协作节点（青色）</option>
+                </select>
+                <input type="text" class="hud-input" id="fHighlightTag" placeholder="徽章标签" />
+              </div>
+            </div>
+          </div>
+
+          <div class="ef-grid-2">
+            <div class="es-group">
+              <label class="es-label">经度 / 纬度（示例：117.20, 39.12）</label>
+              <input type="text" class="hud-input" id="fCoords" />
+            </div>
+            <div class="es-group">
+              <label class="es-label">节点简介</label>
+              <input type="text" class="hud-input" id="fSummary" />
+            </div>
+          </div>
+
+          <div class="ef-grid-4">
+            <div class="es-group">
+              <label class="es-label">博士资源（人）</label>
+              <input type="number" min="0" class="hud-input" id="fPhd" />
+            </div>
+            <div class="es-group">
+              <label class="es-label">硕士资源（人）</label>
+              <input type="number" min="0" class="hud-input" id="fMaster" />
+            </div>
+            <div class="es-group">
+              <label class="es-label">核心导师（人）</label>
+              <input type="number" min="0" class="hud-input" id="fTeacher" />
+            </div>
+            <div class="es-group">
+              <label class="es-label">在册学员（人）</label>
+              <input type="number" min="0" class="hud-input" id="fStudent" />
+            </div>
+          </div>
+
+          <div class="es-group">
+            <label class="es-label">合作高校名录（每行一所）</label>
+            <textarea class="hud-textarea" id="fUniversities" rows="3"></textarea>
+          </div>
+
+          <div class="es-group">
+            <label class="es-label">核心赋能优势（每行一条，格式：标题｜详细说明）</label>
+            <textarea class="hud-textarea" id="fAdvantages" rows="4"></textarea>
+          </div>
+
+          <div class="ef-actions">
+            <button class="btn-danger-outline" id="btnDeleteNode">删除当前节点</button>
+            <div class="ef-actions-right">
+              <button class="btn-ghost" id="btnResetDefault">恢复默认数据</button>
+              <button class="btn-secondary" id="btnExportConfig">导出 config.js</button>
+              <button class="btn-primary" id="btnSaveNode">保存并刷新大屏</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="hud-toast" id="hudToast"></div>
+
+  <!-- 离线本地脚本依赖（双击 index.html 即可直接运行，无需网络与后端） -->
+  <script src="vendor/echarts.min.js"></script>
+  <script src="vendor/china-map.js"></script>
+  <script src="vendor/shandong-map.js"></script>
+  <script src="data/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
