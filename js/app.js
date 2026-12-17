@@ -1409,7 +1409,6 @@
         </div>
         <span class="mdb-tag">${escapeHtml(activeMod.badge)}</span>
       </div>
-      <div class="mdb-tagline" title="${escapeHtml(meta.tagline)}">${escapeHtml(meta.tagline)}</div>
       <div class="mdb-pipeline">
         <div class="mdb-step accent-cyan">
           <div class="mdb-step-top">
@@ -1418,7 +1417,6 @@
           </div>
           <div class="mdb-step-icon">${ENGINE_STEP_ICONS.agent}</div>
           <div class="mdb-step-val" title="${escapeHtml(meta.agentShort)}">${escapeHtml(meta.agentShort)}</div>
-          <div class="mdb-step-sub" title="${escapeHtml(meta.agentSub)}">${escapeHtml(meta.agentSub)}</div>
         </div>
         <div class="mdb-arrow" aria-hidden="true">❯</div>
         <div class="mdb-step accent-blue">
@@ -1428,7 +1426,6 @@
           </div>
           <div class="mdb-step-icon">${ENGINE_STEP_ICONS.mentor}</div>
           <div class="mdb-step-val" title="${escapeHtml(meta.mentorShort)}">${escapeHtml(meta.mentorShort)}</div>
-          <div class="mdb-step-sub" title="${escapeHtml(meta.mentorSub)}">${escapeHtml(meta.mentorSub)}</div>
         </div>
         <div class="mdb-arrow" aria-hidden="true">❯</div>
         <div class="mdb-step accent-gold">
@@ -1438,11 +1435,10 @@
           </div>
           <div class="mdb-step-icon">${ENGINE_STEP_ICONS.goal}</div>
           <div class="mdb-step-val" title="${escapeHtml(meta.goalShort)}">${escapeHtml(meta.goalShort)}</div>
-          <div class="mdb-step-sub" title="${escapeHtml(meta.goalSub)}">${escapeHtml(meta.goalSub)}</div>
         </div>
       </div>
       <div class="mdb-deliv-head">
-        <span>核心可验证成果交付</span>
+        <span>核心成果交付</span>
         <span class="mdb-deliv-line" aria-hidden="true"></span>
         <span class="mdb-deliv-cnt">${delivList.length} 项闭环</span>
       </div>
