@@ -1211,13 +1211,67 @@
     pingyou: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M9 13.5 7.5 21l4.5-2.2L16.5 21 15 13.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`
   };
 
+  const ENGINE_STEP_ICONS = {
+    agent: `<svg viewBox="0 0 40 40" fill="none"><rect x="10" y="10" width="20" height="20" rx="5" fill="rgba(0,229,255,0.16)" stroke="#38e8ff" stroke-width="1.6"/><path d="M15 6v4M20 5v5M25 6v4M15 30v4M20 30v5M25 30v4M6 15h4M5 20h5M6 25h4M30 15h4M30 20h5M30 25h4" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round"/><polygon points="20,14 26,20 20,26 14,20" fill="rgba(0,229,255,0.38)" stroke="#9cf5ff" stroke-width="1.4"/><circle cx="20" cy="20" r="2.2" fill="#ffffff"/></svg>`,
+    mentor: `<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="rgba(83,168,255,0.42)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="20" cy="14" r="4.2" fill="rgba(83,168,255,0.28)" stroke="#7cc2ff" stroke-width="1.6"/><path d="M12.5 28.5c0-4.1 3.4-6.8 7.5-6.8s7.5 2.7 7.5 6.8" fill="rgba(59,142,255,0.18)" stroke="#7cc2ff" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="17.5" r="2.4" fill="rgba(0,229,255,0.28)" stroke="#5ee7ff" stroke-width="1.3"/><circle cx="30.5" cy="17.5" r="2.4" fill="rgba(0,229,255,0.28)" stroke="#5ee7ff" stroke-width="1.3"/><path d="M11.8 18.8 15.8 21M28.2 18.8 24.2 21" stroke="#53a8ff" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+    goal: `<svg viewBox="0 0 40 40" fill="none"><path d="M20 5.5 32 10.5v9.2c0 7.4-5.1 13.5-12 15.5-6.9-2-12-8.1-12-15.5v-9.2L20 5.5Z" fill="rgba(255,200,87,0.16)" stroke="#ffd66b" stroke-width="1.6" stroke-linejoin="round"/><path d="m20 11.5 2.1 4.4 4.8.7-3.5 3.4.8 4.8-4.2-2.2-4.2 2.2.8-4.8-3.5-3.4 4.8-.7 2.1-4.4Z" fill="rgba(255,214,107,0.45)" stroke="#fff0b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M13 30.5c2.2 1.8 4.5 2.9 7 3.5 2.5-.6 4.8-1.7 7-3.5" stroke="#ffc857" stroke-width="1.4" stroke-linecap="round"/></svg>`
+  };
+
   const MODULE_VISUAL_META = {
-    baoyan: { agentShort: "规则检索 · 综测预警", mentorShort: "课题组实战带教", goalShort: "推免资格 + 名校Offer" },
-    kaoyan: { agentShort: "考情研判 · 错题图谱", mentorShort: "初复试科研背提", goalShort: "高分上岸 + 复试壁垒" },
-    shenbo: { agentShort: "文献追踪 · RP诊断", mentorShort: "博导方向定向匹配", goalShort: "核心代表作 + 申博录取" },
-    liuxue: { agentShort: "项目匹配 · 进度管控", mentorShort: "科研实践 + 文书精修", goalShort: "全球名校硕博直通" },
-    jiuye: { agentShort: "岗位能力矩阵拆解", mentorShort: "产学研项目作品集", goalShort: "优质实习 + 高薪Offer" },
-    pingyou: { agentShort: "成长档案自动归档", mentorShort: "综合素质精准布局", goalShort: "国奖/评优高说服力" }
+    baoyan: {
+      tagline: "校本 90% 学业 + 10% 综测精准卡位 · 课题组实战突围",
+      agentShort: "规则检索 · 综测预警",
+      agentSub: "政策秒查 / 8·31节点监控",
+      mentorShort: "课题组实战带教",
+      mentorSub: "核心导师领衔 · 八步论文实训",
+      goalShort: "推免资格 + 名校Offer",
+      goalSub: "一校一策 · 真实成果兑现"
+    },
+    kaoyan: {
+      tagline: "院校报录比精准研判 × 科研竞赛建立复试壁垒",
+      agentShort: "考情研判 · 错题图谱",
+      agentSub: "梯度择校 / 进度动态追踪",
+      mentorShort: "初复试科研背提",
+      mentorSub: "名校硕博带教 · 重难点突破",
+      goalShort: "高分上岸 + 复试壁垒",
+      goalSub: "初试提分 · 复试全真演练"
+    },
+    shenbo: {
+      tagline: "前沿学术脉络深度训练 × 高阶代表作定向匹配博导",
+      agentShort: "文献追踪 · RP诊断",
+      agentSub: "博导画像匹配 / 结构诊断",
+      mentorShort: "博导方向定向匹配",
+      mentorSub: "博士后/青年学者 1V1 指导",
+      goalShort: "核心代表作 + 申博录取",
+      goalSub: "高质量 RP · 精准套磁考核"
+    },
+    liuxue: {
+      tagline: "全球名校项目精准匹配 × 真实课题组科研硬核背提",
+      agentShort: "项目匹配 · 进度管控",
+      agentSub: "海外项目检索 / 标化节奏",
+      mentorShort: "科研实践 + 文书精修",
+      mentorSub: "高辨识度背景 · 差异化文书",
+      goalShort: "全球名校硕博直通",
+      goalSub: "网申统筹 · 全英面试冲刺"
+    },
+    jiuye: {
+      tagline: "核心岗位能力矩阵拆解 × 真实产学研作品集驱动",
+      agentShort: "岗位能力矩阵拆解",
+      agentSub: "亮点提炼 / AI 模拟面试反馈",
+      mentorShort: "产学研项目作品集",
+      mentorSub: "行业导师带练 · 优质实习对接",
+      goalShort: "优质实习 + 高薪Offer",
+      goalSub: "实战作品替代空泛简历"
+    },
+    pingyou: {
+      tagline: "全周期成长档案自动沉淀 × 国奖省优综合素质布局",
+      agentShort: "成长档案自动归档",
+      agentSub: "学业竞赛履历 · 标准对标",
+      mentorShort: "综合素质精准布局",
+      mentorSub: "申报材料打磨 · 答辩演练",
+      goalShort: "国奖/评优高说服力",
+      goalSub: "入党/国奖/省优闭环跃升"
+    }
   };
 
   const DISCIPLINE_ICONS = {
@@ -1337,10 +1391,15 @@
     const activeMod =
       appConfig.coreModules.find((m) => m.id === state.activeModuleId) || appConfig.coreModules[0];
     const meta = MODULE_VISUAL_META[activeMod.id] || {
+      tagline: activeMod.keywords || "AI 智能体 × 专业导师 × 真实成果交付",
       agentShort: "智能诊断追踪",
+      agentSub: "精准规划 · 动态预警",
       mentorShort: "专业导师带教",
-      goalShort: "真实成果交付"
+      mentorSub: "课题组实战 · 全程把关",
+      goalShort: "真实成果交付",
+      goalSub: "多维能力 · 闭环跃升"
     };
+    const delivList = (activeMod.deliverables || []).slice(0, 4);
     const detailBox = document.getElementById("moduleDetailBox");
     detailBox.innerHTML = `
       <div class="mdb-head">
@@ -1350,25 +1409,45 @@
         </div>
         <span class="mdb-tag">${escapeHtml(activeMod.badge)}</span>
       </div>
+      <div class="mdb-tagline" title="${escapeHtml(meta.tagline)}">${escapeHtml(meta.tagline)}</div>
       <div class="mdb-pipeline">
         <div class="mdb-step accent-cyan">
-          <div class="mdb-step-lbl">01 · AI 智能体</div>
-          <div class="mdb-step-val">${escapeHtml(meta.agentShort)}</div>
+          <div class="mdb-step-top">
+            <span class="mdb-step-num">01</span>
+            <span class="mdb-step-lbl">AI 智能体</span>
+          </div>
+          <div class="mdb-step-icon">${ENGINE_STEP_ICONS.agent}</div>
+          <div class="mdb-step-val" title="${escapeHtml(meta.agentShort)}">${escapeHtml(meta.agentShort)}</div>
+          <div class="mdb-step-sub" title="${escapeHtml(meta.agentSub)}">${escapeHtml(meta.agentSub)}</div>
         </div>
-        <div class="mdb-arrow">❯</div>
-        <div class="mdb-step">
-          <div class="mdb-step-lbl">02 · 专业导师</div>
-          <div class="mdb-step-val">${escapeHtml(meta.mentorShort)}</div>
+        <div class="mdb-arrow" aria-hidden="true">❯</div>
+        <div class="mdb-step accent-blue">
+          <div class="mdb-step-top">
+            <span class="mdb-step-num">02</span>
+            <span class="mdb-step-lbl">专业导师</span>
+          </div>
+          <div class="mdb-step-icon">${ENGINE_STEP_ICONS.mentor}</div>
+          <div class="mdb-step-val" title="${escapeHtml(meta.mentorShort)}">${escapeHtml(meta.mentorShort)}</div>
+          <div class="mdb-step-sub" title="${escapeHtml(meta.mentorSub)}">${escapeHtml(meta.mentorSub)}</div>
         </div>
-        <div class="mdb-arrow">❯</div>
+        <div class="mdb-arrow" aria-hidden="true">❯</div>
         <div class="mdb-step accent-gold">
-          <div class="mdb-step-lbl">03 · 成果目标</div>
-          <div class="mdb-step-val">${escapeHtml(meta.goalShort)}</div>
+          <div class="mdb-step-top">
+            <span class="mdb-step-num">03</span>
+            <span class="mdb-step-lbl">成果目标</span>
+          </div>
+          <div class="mdb-step-icon">${ENGINE_STEP_ICONS.goal}</div>
+          <div class="mdb-step-val" title="${escapeHtml(meta.goalShort)}">${escapeHtml(meta.goalShort)}</div>
+          <div class="mdb-step-sub" title="${escapeHtml(meta.goalSub)}">${escapeHtml(meta.goalSub)}</div>
         </div>
       </div>
+      <div class="mdb-deliv-head">
+        <span>核心可验证成果交付</span>
+        <span class="mdb-deliv-line" aria-hidden="true"></span>
+        <span class="mdb-deliv-cnt">${delivList.length} 项闭环</span>
+      </div>
       <div class="mdb-deliv-wrap">
-        ${activeMod.deliverables
-          .slice(0, 4)
+        ${delivList
           .map(
             (d) => `
           <div class="mdb-deliv-tag" title="${escapeHtml(d)}">
