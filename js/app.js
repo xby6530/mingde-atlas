@@ -1530,8 +1530,9 @@
     // 山东城市细化筛选条
     if (state.uniFilterRegion === "shandong") {
       subEl.style.display = "flex";
+      const sdTotal = groups.shandong?.count ?? groups.shandong?.schools?.length ?? 32;
       const cityBtns = [
-        `<button class="city-pill ${state.uniFilterSdCity === "all" ? "active" : ""}" data-city="all">山东全部 (26)</button>`
+        `<button class="city-pill ${state.uniFilterSdCity === "all" ? "active" : ""}" data-city="all">山东全部 (${sdTotal})</button>`
       ];
       appConfig.shandongCities.forEach((c) => {
         cityBtns.push(
@@ -1735,6 +1736,11 @@
         }
       ];
 
+      const recGroups = appConfig.recruitmentGroups || {};
+      const sdCnt = recGroups.shandong?.count ?? recGroups.shandong?.schools?.length ?? 32;
+      const bjCnt = recGroups.beijing?.count ?? recGroups.beijing?.schools?.length ?? 12;
+      const tjCnt = recGroups.tianjin?.count ?? recGroups.tianjin?.schools?.length ?? 7;
+
       charts.recruitJjlZoom.setOption(
         {
           tooltip: {
@@ -1744,9 +1750,9 @@
             textStyle: { color: "#eef6ff", fontSize: 12 },
             formatter: (p) => {
               const mapCounts = {
-                "北京市": { label: "北京", count: 10, color: "#5ef2ff" },
-                "天津市": { label: "天津", count: 4, color: "#ffd27d" },
-                "山东省": { label: "山东", count: 26, color: "#48ffd4" }
+                "北京市": { label: "北京", count: bjCnt, color: "#5ef2ff" },
+                "天津市": { label: "天津", count: tjCnt, color: "#ffd27d" },
+                "山东省": { label: "山东", count: sdCnt, color: "#48ffd4" }
               };
               const info = p.data?.count
                 ? { label: p.data.name, count: p.data.count, color: "#ffd27d" }
@@ -1863,15 +1869,15 @@
                 {
                   name: "北京",
                   regionName: "北京市",
-                  value: [116.4, 40.15, 10],
-                  count: 10,
+                  value: [116.4, 40.15, bjCnt],
+                  count: bjCnt,
                   symbolSize: 12,
                   itemStyle: { color: "#78f4ff", shadowBlur: 12, shadowColor: "#78f4ff" },
                   label: {
                     show: true,
                     position: "left",
                     distance: 14,
-                    formatter: "北京 · 10所",
+                    formatter: `北京 · ${bjCnt}所`,
                     color: "#e6fbff",
                     fontWeight: 800,
                     fontSize: 12,
@@ -1885,15 +1891,15 @@
                 {
                   name: "天津",
                   regionName: "天津市",
-                  value: [117.35, 39.25, 4],
-                  count: 4,
+                  value: [117.35, 39.25, tjCnt],
+                  count: tjCnt,
                   symbolSize: 11,
                   itemStyle: { color: "#ffd88a", shadowBlur: 12, shadowColor: "#ffd88a" },
                   label: {
                     show: true,
                     position: "right",
                     distance: 14,
-                    formatter: "天津 · 4所",
+                    formatter: `天津 · ${tjCnt}所`,
                     color: "#fff3d6",
                     fontWeight: 800,
                     fontSize: 12,
@@ -1907,15 +1913,15 @@
                 {
                   name: "山东",
                   regionName: "山东省",
-                  value: [118.1, 36.4, 26],
-                  count: 26,
+                  value: [118.1, 36.4, sdCnt],
+                  count: sdCnt,
                   symbolSize: 15,
                   itemStyle: { color: "#ffe28a", shadowBlur: 14, shadowColor: "#ffe28a" },
                   label: {
                     show: true,
                     position: "bottom",
                     distance: 12,
-                    formatter: "山东 · 26所",
+                    formatter: `山东 · ${sdCnt}所`,
                     color: "#e3fff8",
                     fontWeight: 800,
                     fontSize: 12.5,

@@ -33,15 +33,17 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       phdCount: 43,
       masterCount: 68,
       teacherCount: 33,
-      studentCount: 940,
+      studentCount: 1350,
       universities: [
         "齐鲁工业大学（核心驻校基地）",
         "山东财经大学", "山东建筑大学", "山东第一医科大学", "山东中医药大学",
         "山东政法学院", "山东师范大学", "济南大学", "山东交通学院",
-        "山东青年政治学院", "山东管理学院", "青岛科技大学", "山东科技大学",
-        "青岛大学", "青岛理工大学", "青岛农业大学", "鲁东大学", "烟台大学",
-        "曲阜师范大学", "济宁医学院", "山东理工大学", "潍坊学院",
-        "山东农业大学", "临沂大学", "聊城大学", "枣庄学院"
+        "山东青年政治学院", "山东管理学院", "山东艺术学院",
+        "青岛科技大学", "山东科技大学", "青岛大学", "青岛理工大学", "青岛农业大学",
+        "鲁东大学", "烟台大学", "山东工商学院",
+        "曲阜师范大学", "济宁医学院", "济宁学院",
+        "山东理工大学", "潍坊学院", "山东农业大学", "泰山学院",
+        "临沂大学", "聊城大学", "枣庄学院", "德州学院", "菏泽学院"
       ],
       advantages: [
         { title: "校内教授领衔课题组实战", desc: "扎根齐工大与长清大学城，面对面方案推演、实验验证与论文打磨" },
@@ -49,8 +51,8 @@ window.DASHBOARD_DEFAULT_CONFIG = {
         { title: "一院一策校本推免深耕", desc: "吃透各学部推免折算与期刊竞赛认定，稳住 90% 绩点基本盘" },
         { title: "本硕博贯通代际反哺生态", desc: "上岸硕博学员持续留队带教，形成高密度校内学术共同体" }
       ],
-      highlightTag: "总部核心基地 · 26所高校",
-      summary: "深度扎根齐鲁工业大学（山东省科学院）与长清大学城，覆盖山东 10 地市 26 所高校，具备校内教授课题组直通与本硕博全周期实战条件。"
+      highlightTag: "总部核心基地 · 32所高校",
+      summary: "深度扎根齐鲁工业大学（山东省科学院）与长清大学城，覆盖山东 12 地市 32 所重点高校，具备校内教授课题组直通与本硕博全周期实战条件。"
     },
     {
       id: "beijing",
@@ -62,10 +64,11 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       phdCount: 37,
       masterCount: 45,
       teacherCount: 22,
-      studentCount: 315,
+      studentCount: 290,
       universities: [
         "北方工业大学", "北京交通大学", "首都师范大学", "北京物资学院", "北京建筑大学",
-        "北京语言大学", "北京化工大学", "首都经济贸易大学", "中国矿业大学（北京）", "北京联合大学"
+        "北京语言大学", "北京化工大学", "首都经济贸易大学", "中国矿业大学（北京）", "北京联合大学",
+        "北京信息科技大学", "北京石油化工学院"
       ],
       advantages: [
         { title: "顶尖高校与科研院所导师网络", desc: "汇聚京区 985/211 博士、博士后及青年学者，直通前沿研究视野" },
@@ -73,8 +76,8 @@ window.DASHBOARD_DEFAULT_CONFIG = {
         { title: "十大学科交叉前沿选题指导", desc: "横跨理、工、经、管、法、文、医等十大学科，聚焦 AI+ 前沿交叉" },
         { title: "高水平 SCI/EI 与顶会论文辅导", desc: "课题组八步规范带教，打造经得起名校博导追问的硬核代表作" }
       ],
-      highlightTag: "京区核心枢纽 · 10所高校",
-      summary: "链接北京 10 所招募合作高校及顶尖 985/211 硕博学者网络，重点赋能高端科研攻坚、名校夏令营冲刺与申博学术定向。"
+      highlightTag: "京区核心枢纽 · 12所高校",
+      summary: "链接北京 12 所重点合作高校及顶尖 985/211 硕博学者网络，重点赋能高端科研攻坚、名校夏令营冲刺与申博学术定向。"
     },
     {
       id: "tianjin",
@@ -86,9 +89,10 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       phdCount: 18,
       masterCount: 27,
       teacherCount: 14,
-      studentCount: 245,
+      studentCount: 185,
       universities: [
-        "天津师范大学", "天津科技大学", "天津中医药大学", "天津理工大学"
+        "天津师范大学", "天津科技大学", "天津中医药大学", "天津理工大学",
+        "天津商业大学", "天津外国语大学", "天津工业大学"
       ],
       advantages: [
         { title: "高层次硕博导师联合科研带教", desc: "18名博士与27名硕士导师协同指导，覆盖文献精读、实证分析到论文定稿" },
@@ -96,8 +100,8 @@ window.DASHBOARD_DEFAULT_CONFIG = {
         { title: "AI 智能体 × 班主任全程伴跑", desc: "打通学情诊断、任务拆解与复盘追踪，沉淀本硕博连续成长档案" },
         { title: "京津鲁跨校产学研项目联动", desc: "共享京津鲁课题组与企业实战场景，强化复试作品集与职业竞争力" }
       ],
-      highlightTag: "京津鲁核心节点 · 4所高校",
-      summary: "京津鲁核心三角重要支点，深度对接天津 4 所重点合作高校，提供保研规划、学科竞赛孵化、学术科研与 AI 智能体伴跑全链路赋能。"
+      highlightTag: "京津鲁核心节点 · 7所高校",
+      summary: "京津鲁核心三角重要支点，深度对接天津 7 所重点合作高校，提供保研规划、学科竞赛孵化、学术科研与 AI 智能体伴跑全链路赋能。"
     },
     {
       id: "shanghai",
@@ -109,7 +113,7 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       phdCount: 16,
       masterCount: 22,
       teacherCount: 10,
-      studentCount: 130,
+      studentCount: 65,
       universities: ["复旦/交大/同济/华师大等硕博校友协作网络"],
       advantages: [
         { title: "华五名校保研复试定向冲刺", desc: "对接上海头部高校直系硕博学长，还原夏令营与预推免考核逻辑" },
@@ -130,7 +134,7 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       phdCount: 14,
       masterCount: 20,
       teacherCount: 9,
-      studentCount: 110,
+      studentCount: 55,
       universities: ["南大/东南/南航/南理工等硕博导师协同网络"],
       advantages: [
         { title: "理工科核心课程与科研双驱动", desc: "强化计算机、电子信息、智能制造等热门工科保研壁垒" },
@@ -151,7 +155,7 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       phdCount: 12,
       masterCount: 17,
       teacherCount: 8,
-      studentCount: 95,
+      studentCount: 45,
       universities: ["武大/华科/武汉理工等硕博学者协作点"],
       advantages: [
         { title: "华中 985 优势学科升学直通", desc: "针对光电、计算机、测绘、生医等学科提供定向推免规划" },
@@ -172,7 +176,7 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       phdCount: 11,
       masterCount: 15,
       teacherCount: 7,
-      studentCount: 75,
+      studentCount: 35,
       universities: ["西交/西工大/西电等硕博导师协作网络"],
       advantages: [
         { title: "国防与硬核工科科研指导", desc: "侧重 AI 算法、信息安全、智能制造与国防科技前沿方向" },
@@ -193,7 +197,7 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       phdCount: 10,
       masterCount: 14,
       teacherCount: 7,
-      studentCount: 70,
+      studentCount: 30,
       universities: ["川大/电子科大/西南交大等硕博协同网络"],
       advantages: [
         { title: "医学/电子信息/人文多学科覆盖", desc: "支持医学影像 AI、智慧电子及人文社科交叉科研项目" },
@@ -214,7 +218,7 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       phdCount: 9,
       masterCount: 13,
       teacherCount: 6,
-      studentCount: 65,
+      studentCount: 30,
       universities: ["浙大及长三角数字经济产学研生态"],
       advantages: [
         { title: "人工智能+前沿落地项目实战", desc: "紧贴大模型、数字经济与电商三创赛等真实产业课题" },
@@ -235,7 +239,7 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       phdCount: 12,
       masterCount: 16,
       teacherCount: 8,
-      studentCount: 85,
+      studentCount: 45,
       universities: ["中大/华工/哈工大(深圳)/南科大等协作网络"],
       advantages: [
         { title: "大湾区名校与港澳留学联动", desc: "打通内地 985 保研与港校/海外名校硕博申请双通道" },
@@ -294,7 +298,7 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       schools: [
         "齐鲁工业大学（核心驻校基地）", "山东财经大学", "山东建筑大学", "山东第一医科大学",
         "山东中医药大学", "山东政法学院", "山东师范大学", "济南大学",
-        "山东交通学院", "山东青年政治学院", "山东管理学院"
+        "山东交通学院", "山东青年政治学院", "山东管理学院", "山东艺术学院"
       ]
     },
     {
@@ -307,13 +311,13 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       city: "烟台市",
       shortName: "烟台",
       coords: [121.45, 37.46],
-      schools: ["鲁东大学", "烟台大学"]
+      schools: ["鲁东大学", "烟台大学", "山东工商学院"]
     },
     {
       city: "济宁市",
       shortName: "济宁",
       coords: [116.59, 35.41],
-      schools: ["曲阜师范大学", "济宁医学院"]
+      schools: ["曲阜师范大学", "济宁医学院", "济宁学院"]
     },
     {
       city: "淄博市",
@@ -331,7 +335,7 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       city: "泰安市",
       shortName: "泰安",
       coords: [117.09, 36.20],
-      schools: ["山东农业大学"]
+      schools: ["山东农业大学", "泰山学院"]
     },
     {
       city: "临沂市",
@@ -350,17 +354,29 @@ window.DASHBOARD_DEFAULT_CONFIG = {
       shortName: "枣庄",
       coords: [117.32, 34.81],
       schools: ["枣庄学院"]
+    },
+    {
+      city: "德州市",
+      shortName: "德州",
+      coords: [116.36, 37.44],
+      schools: ["德州学院"]
+    },
+    {
+      city: "菏泽市",
+      shortName: "菏泽",
+      coords: [115.48, 35.23],
+      schools: ["菏泽学院"]
     }
   ],
 
   /**
-   * Tab 2：京津鲁 40 所招募合作高校全量名录
+   * Tab 2：京津鲁 51 所重点招募合作高校名录
    */
   recruitmentGroups: {
     shandong: {
       label: "山东",
-      count: 26,
-      tag: "10 座城市 · 深耕核心区",
+      count: 32,
+      tag: "12 座城市 · 深耕核心区",
       schools: [
         { name: "齐鲁工业大学", city: "济南", featured: true },
         { name: "山东财经大学", city: "济南" },
@@ -373,6 +389,7 @@ window.DASHBOARD_DEFAULT_CONFIG = {
         { name: "山东交通学院", city: "济南" },
         { name: "山东青年政治学院", city: "济南" },
         { name: "山东管理学院", city: "济南" },
+        { name: "山东艺术学院", city: "济南" },
         { name: "青岛科技大学", city: "青岛" },
         { name: "山东科技大学", city: "青岛" },
         { name: "青岛大学", city: "青岛" },
@@ -380,19 +397,24 @@ window.DASHBOARD_DEFAULT_CONFIG = {
         { name: "青岛农业大学", city: "青岛" },
         { name: "鲁东大学", city: "烟台" },
         { name: "烟台大学", city: "烟台" },
+        { name: "山东工商学院", city: "烟台" },
         { name: "曲阜师范大学", city: "济宁" },
         { name: "济宁医学院", city: "济宁" },
+        { name: "济宁学院", city: "济宁" },
         { name: "山东理工大学", city: "淄博" },
         { name: "潍坊学院", city: "潍坊" },
         { name: "山东农业大学", city: "泰安" },
+        { name: "泰山学院", city: "泰安" },
         { name: "临沂大学", city: "临沂" },
         { name: "聊城大学", city: "聊城" },
-        { name: "枣庄学院", city: "枣庄" }
+        { name: "枣庄学院", city: "枣庄" },
+        { name: "德州学院", city: "德州" },
+        { name: "菏泽学院", city: "菏泽" }
       ]
     },
     beijing: {
       label: "北京",
-      count: 10,
+      count: 12,
       tag: "京区重点合作高校",
       schools: [
         { name: "北方工业大学", city: "北京" },
@@ -404,18 +426,23 @@ window.DASHBOARD_DEFAULT_CONFIG = {
         { name: "北京化工大学", city: "北京" },
         { name: "首都经济贸易大学", city: "北京" },
         { name: "中国矿业大学（北京）", city: "北京" },
-        { name: "北京联合大学", city: "北京" }
+        { name: "北京联合大学", city: "北京" },
+        { name: "北京信息科技大学", city: "北京" },
+        { name: "北京石油化工学院", city: "北京" }
       ]
     },
     tianjin: {
       label: "天津",
-      count: 4,
+      count: 7,
       tag: "津门核心协同高校",
       schools: [
         { name: "天津师范大学", city: "天津" },
         { name: "天津科技大学", city: "天津" },
         { name: "天津中医药大学", city: "天津" },
-        { name: "天津理工大学", city: "天津" }
+        { name: "天津理工大学", city: "天津" },
+        { name: "天津商业大学", city: "天津" },
+        { name: "天津外国语大学", city: "天津" },
+        { name: "天津工业大学", city: "天津" }
       ]
     }
   },
