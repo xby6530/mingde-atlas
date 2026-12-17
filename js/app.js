@@ -845,9 +845,10 @@
           effect: {
             show: true,
             period: 4.5,
-            trailLength: 0.28,
+            trailLength: 0,
             color: "#ffffff",
-            symbolSize: 4
+            symbol: "circle",
+            symbolSize: 5
           },
           data: flyLines
         },
